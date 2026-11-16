@@ -405,6 +405,10 @@ def build(csv_path, master_path, tw_path=None, launch_path=None, weekly_path=Non
             if a.get(k):
                 a[k] = canon[re.sub(r"\W+", "", a[k].lower())]
 
+    # Naming taxonomy v1: transcript-based tags override the free-text name slots.
+    import taxonomy_v1
+    taxonomy_v1.apply(ads)
+
     # Launch status relative to the reporting window: carry-over creatives were
     # already spending before it started; immature ones launched too recently to
     # have had a fair chance to scale. Both are excluded from launch win rates.

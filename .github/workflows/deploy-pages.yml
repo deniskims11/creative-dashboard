@@ -46,6 +46,7 @@ jobs:
       - name: Refresh data from Triple Whale
         env:
           TW_API_KEY: ${{ secrets.TW_API_KEY }}
+          DASHBOARD_PASSWORD: ${{ secrets.DASHBOARD_PASSWORD }}
         run: |
           if [ -z "$TW_API_KEY" ]; then
             echo "::notice::TW_API_KEY not set — deploying the committed data."
